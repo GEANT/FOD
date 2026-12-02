@@ -1450,6 +1450,11 @@ elif [ "$1" = "--logs-watsond" ]; then #arg
 
   (set -x; "${MYDOCKER_OUTER_EXEC[@]}" docker logs "$@" "${docker_log_prefix}watsond${docker_log_postfix}") 2>&1
 
+elif [ "$1" = "--logs-mitigated" ]; then #arg
+  shift 1
+
+  (set -x; "${MYDOCKER_OUTER_EXEC[@]}" docker logs "$@" "${docker_log_prefix}mitigated${docker_log_postfix}") 2>&1
+
 elif [ "$1" = "--logs-analyzed" ]; then #arg
   shift 1
 
