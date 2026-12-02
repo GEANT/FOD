@@ -303,10 +303,13 @@ elif [ "$1" = "--nemo-git-repos-do" ]; then #arg # run on all nemo-* git repo ch
 elif [ "$1" = "--allx" ]; then #arg # all-in-one mode for building+running outer nemo-all container + build+run freertr+test-hosts outer docker containers: inside outer nemo-all container init+run nemo detection inner containers and vsmd(=nemo mitigation) inner container etc; will do everything in the rights order to setup everything
    shift 1
 
+   #echo "$0: allx: args=$*" 1>&2
+
    net_init_first=0
    use_addon1=""
    use_addon1_arg=""
    addon_init_early=0
+   reset_cached_conf=0
 
    vsmd_args=("--vsmd_inbg")
 
@@ -365,6 +368,9 @@ elif [ "$1" = "--allx" ]; then #arg # all-in-one mode for building+running outer
      elif [ "$1" = "--experimental" ]; then #arg 
        shift 1       
        set -- --net_init_first --addon_auto --addon_init_early --prune-outer --copy-certs-to-hostdir "$@" -q
+     elif [ "$1" = "--reset_cached_conf" ]; then #arg
+       shift 1       
+       reset_cached_conf=1
      else
        break
      fi
@@ -373,10 +379,25 @@ elif [ "$1" = "--allx" ]; then #arg # all-in-one mode for building+running outer
 
    ##
    
+   #echo "$0: remaining args $*" 1>&2
+
+   ##
+   
    if [ "$USE_DOCKER_OUTER" = 0 -a \( "$USE_DOCKER_NFCAPD_NO_HOST_NETWORK" = 1 -o "$USE_DOCKER_VSMD1_NO_HOST_NETWORK" = 1 \) ]; then
      if [ "$net_init_first" = 1 ]; then
        net_init_first=-1
        echo "$0: forcing net_init_first=$net_init_first (delayed at end), because of USE_DOCKER_OUTER" 1>&2
+     fi
+   fi
+
+   ##
+
+   if [ "$reset_cached_conf" = 1 ]; then
+     echo "$0: reset_cached_conf" 1>&2
+     if [ -n "$MYNEMO_DOCKER_INNER_INST_DIR" -a -d "$MYNEMO_DOCKER_INNER_INST_DIR" ]; then
+       rm -rf "$MYNEMO_DOCKER_INNER_INST_DIR/etc/nemo"* "$MYNEMO_DOCKER_INNER_INST_DIR/secrets" "$MYNEMO_DOCKER_INNER_INST_DIR/frnet/freertr"
+     else
+       rm -rf "./etc/nemo"* "./secrets" "./frnet/freertr"
      fi
    fi
    
