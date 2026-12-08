@@ -24,9 +24,12 @@ RUN ./install-rtr.sh
 RUN apt-get update -y && apt-get -yy install make gcc
 RUN (mkdir src; cd src && wget http://www.freertr.org/rtr.zip)
 RUN (cd src && unzip -x rtr.zip)
-RUN (cd src/misc/native && gcc -c -o pcapInt.o pcapInt.c)
-RUN (cd src/misc/native && gcc -o pcapInt -lc -lpcap pcapInt.o -lpcap)
-RUN (cp src/misc/native/pcapInt /rtr/pcapInt.bin)
+#RUN (cd src/misc/native && gcc -c -o pcapInt.o pcapInt.c)
+#RUN (cd src/misc/native && gcc -o pcapInt -lc -lpcap pcapInt.o -lpcap)
+#RUN (cp src/misc/native/pcapInt /rtr/pcapInt.bin)
+RUN (cd src/misc/iface && gcc -c -o pcapInt.o pcapInt.c)
+RUN (cd src/misc/iface && gcc -o pcapInt -lc -lpcap pcapInt.o -lpcap)
+RUN (cp src/misc/iface/pcapInt /rtr/pcapInt.bin)
 
 ##
 
