@@ -416,6 +416,14 @@ elif [ "$1" = "--allx" ]; then #arg # all-in-one mode for building+running outer
    check_dep_sys_cmds_avail || exit 1
    echo 1>&2
 
+   echo "# show version of outer docker:" 1>&2
+   docker --version
+   echo 1>&2
+
+   echo "# show version of outer docker-compose:" 1>&2
+   docker-compose --version
+   echo 1>&2
+
    ##
 
    #if [ "$USE_DOCKER_OUTER" = 0 ]; then

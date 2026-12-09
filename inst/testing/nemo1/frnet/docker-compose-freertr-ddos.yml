@@ -26,7 +26,7 @@ services:
               priority: 90 # eth2
               #interface_name: eth2
               ipv4_address: 10.2.10.3
-      xnemo-flow-input:
+      nemo1_xnemo-flow-input:
               priority: 80 # eth3
               #interface_name: eth3
               ipv4_address: 10.197.36.3
@@ -87,32 +87,35 @@ networks:
       config:
         - subnet: 11.11.11.0/24
 
-  xnemo-flow-input:
-    driver: bridge
-    driver_opts: 
-        com.docker.network.bridge.enable_ip_masquerade: 'false'
-    ipam:
-      driver: default
-      config:
-        - subnet: 10.197.36.0/24
+  nemo1_xnemo-flow-input:
+    #driver: bridge
+    #driver_opts: 
+    #    com.docker.network.bridge.enable_ip_masquerade: 'false'
+    #ipam:
+    #  driver: default
+    #  config:
+    #    - subnet: 10.197.36.0/24
+    external: true
 
-  xnemo-trafficin:
-    driver: bridge
-    driver_opts: 
-        com.docker.network.bridge.enable_ip_masquerade: 'false'
-    ipam:
-      driver: default
-      config:
-        - subnet: 10.197.37.0/24
+  nemo1_xnemo-trafficin:
+    #driver: bridge
+    #driver_opts: 
+    #    com.docker.network.bridge.enable_ip_masquerade: 'false'
+    #ipam:
+    #  driver: default
+    #  config:
+    #    - subnet: 10.197.37.0/24
+    external: true
 
-  xnemo-trafficout:
-    driver: bridge
-    driver_opts: 
-        com.docker.network.bridge.enable_ip_masquerade: 'false'
-    ipam:
-      driver: default
-      config:
-        - subnet: 10.197.38.0/24
+  nemo1_xnemo-trafficout:
+    #driver: bridge
+    #driver_opts: 
+    #    com.docker.network.bridge.enable_ip_masquerade: 'false'
+    #ipam:
+    #  driver: default
+    #  config:
+    #    - subnet: 10.197.38.0/24
+    external: true
 
 
   nhost1:
