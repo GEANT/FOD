@@ -1273,7 +1273,7 @@ elif [ "$1" = "--setup" -o "$1" = "--run-setup-inside" ]; then #arg # run setup.
 
   echo 1>&2
   echo "# $run_on_outer_container_msg_prefix: dns ... " 1>&2
-  (set -x; "${MYDOCKER_OUTER_EXEC__TI[@]}" bash -c 'set -x; if [ -f ./resolv.conf ]; then cp -f ./resolv.conf /etc/resol.conf; fi; cat /etc/resolv.conf; host debian.org;')
+  (set -x; "${MYDOCKER_OUTER_EXEC__TI[@]}" bash -c 'set -x; if [ -f ./resolv.conf ]; then cp -f ./resolv.conf /etc/resolv.conf; fi; cat /etc/resolv.conf; host debian.org;')
   echo 1>&2
 
   ##
