@@ -1325,7 +1325,8 @@ elif [ "$1" = "--curl" -o "$1" = "--inside-run-curl" ]; then #arg # test access 
   shift 1
 
   echo "# $run_on_outer_container_msg_prefix: test access to UI via curl+lynx (assumes empty password for the client certificate):" 1>&2
-  (set -x; "${MYDOCKER_OUTER_EXEC[@]}" curl -vvv -k --cert-type p12 --cert "$MYNEMO_DOCKER_INNER_INST_DIR/secrets/CA/admin.p12" "https://localhost/$url_part" | lynx -stdin -dump)
+  #(set -x; "${MYDOCKER_OUTER_EXEC[@]}" curl -vvv -k --cert-type p12 --cert "$MYNEMO_DOCKER_INNER_INST_DIR/secrets/CA/admin.p12" "https://localhost/$url_part" | lynx -stdin -dump)
+  (set -x; "${MYDOCKER_OUTER_EXEC[@]}" sh -c 'curl -vvv -k --cert-type p12 --cert "$1/secrets/CA/admin.p12" "https://localhost/$2" | lynx -stdin -dump' -- "$MYNEMO_DOCKER_INNER_INST_DIR" "$url_part")
   status1="$?"
 
   echo 1>&2
@@ -1882,7 +1883,8 @@ elif [ "$1" = "--freertr-testnet-prep-and-run" ]; then #arg # prep and run docke
   ##
   
   echo "# initial ping - give freertr router time to init routing" 1>&2
-  docker exec -ti host1 ping -c 1 -W 5 "$victim_ip" &>/dev/null || true # give freertr time for routing init etc.
+  #docker exec -ti host1 ping -c 1 -W 5 "$victim_ip" &>/dev/null || true # give freertr time for routing init etc.
+  docker exec -ti host1 ping -c 1 -W 10 "$victim_ip" &>/dev/null || true # give freertr time for routing init etc.
   echo 1>&2
 
   echo "# test ping host1 -> host2 (via freertr):" 1>&2
